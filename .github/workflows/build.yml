@@ -1,0 +1,53 @@
+name: Build GUST
+
+on:
+  push:
+    branches: [main, master]
+    paths-ignore:
+      - "index.html"
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gust-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Create editable source on first run
+        shell: bash
+        run: |
+          if [ ! -f src/template.html ]; then
+            python scripts/decompose.py "https://raw.githubusercontent.com/CJTG999/GUST/main/index.html"
+          fi
+
+      - name: Compile standalone GUST
+        run: python scripts/build.py
+
+      - name: Commit generated source and build
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src index.html
+          if git diff --cached --quiet; then
+            echo "No generated changes to commit."
+          else
+            git commit -m "Build standalone GUST"
+            git push
+          fi
