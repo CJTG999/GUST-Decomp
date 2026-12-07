@@ -2,49 +2,49 @@
   {
     "marker": "<!-- GUST_DECOMP_SCRIPT_001 -->",
     "kind": "script",
-    "file": "src/js/block-001.js",
+    "file": "src/scripts/vendor/acorn.min.js",
     "open_tag": "<script>",
     "close_tag": "</script>"
   },
   {
     "marker": "<!-- GUST_DECOMP_SCRIPT_002 -->",
     "kind": "script",
-    "file": "src/js/block-002.js",
+    "file": "src/scripts/runtime/module-detection.js",
     "open_tag": "<script type=\"module\">",
     "close_tag": "</script>"
   },
   {
     "marker": "<!-- GUST_DECOMP_STYLE_001 -->",
     "kind": "style",
-    "file": "src/css/block-001.css",
+    "file": "src/styles/base.css",
     "open_tag": "<style>",
     "close_tag": "</style>"
   },
   {
     "marker": "<!-- GUST_DECOMP_STYLE_002 -->",
     "kind": "style",
-    "file": "src/css/block-002.css",
+    "file": "src/styles/browser-skins.css",
     "open_tag": "<style id=\"skinStyles\">",
     "close_tag": "</style>"
   },
   {
     "marker": "<!-- GUST_DECOMP_STYLE_003 -->",
     "kind": "style",
-    "file": "src/css/block-003.css",
+    "file": "src/styles/noscript.css",
     "open_tag": "<style>",
     "close_tag": "</style>"
   },
   {
     "marker": "<!-- GUST_DECOMP_SCRIPT_003 -->",
     "kind": "script",
-    "file": "src/js/block-003.js",
+    "file": "src/scripts/vendor/libcurl.js",
     "open_tag": "<script>",
     "close_tag": "</script>"
   },
   {
     "marker": "<!-- GUST_DECOMP_SCRIPT_004 -->",
     "kind": "script",
-    "file": "src/js/block-004.js",
+    "file": "src/scripts/app.js",
     "open_tag": "<script>",
     "close_tag": "</script>"
   }
